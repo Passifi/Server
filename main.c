@@ -33,7 +33,8 @@ int main(void) {
   int server = initializeServer();
   listen(server, 10);
   printf("Listening on port 8080...\n");
-
+  int serverRunning =1;
+  while(serverRunning) {
   struct sockaddr_in client;
   socklen_t len = sizeof(client);
 
@@ -41,7 +42,8 @@ int main(void) {
   printf("Client Connected!\n");
   writeHTTPResponse(client_fd);
   close(client_fd);
-  close(server);
+  }
 
+  close(server);
   return 0;
 }
